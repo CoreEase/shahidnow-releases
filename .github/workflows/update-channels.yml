@@ -1,0 +1,41 @@
+name: Update Channels JSON
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-channels
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch source
+        run: curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/input.json" https://bugsfreeweb.github.io/LiveTVCollector/LiveTV/Arabic/LiveTV.json
+
+      - name: Check channels and build language files
+        run: node scripts/build-channels.mjs "$RUNNER_TEMP/input.json" data/channel-translations.json assets/channels
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add assets/channels
+          git diff --cached --quiet || git commit -m "Update channels (working only, 10 languages)"
+          git push
