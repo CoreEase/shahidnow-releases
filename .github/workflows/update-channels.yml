@@ -13,7 +13,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repo
@@ -26,16 +26,21 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch source
-        run: curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/input.json" https://bugsfreeweb.github.io/LiveTVCollector/LiveTV/Arabic/LiveTV.json
+      - name: Fetch sources
+        run: |
+          mkdir -p "$RUNNER_TEMP/sources"
+          for folder in Arabic Egypt Bahrain USA UK Canada China India Spain Mexico Peru Venezuela France Bangladesh Portugal Brazil Russia Pakistan; do
+            curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/sources/$folder.json" "https://bugsfreeweb.github.io/LiveTVCollector/LiveTV/$folder/LiveTV.json"
+          done
 
       - name: Check channels and build language files
-        run: node scripts/build-channels.mjs "$RUNNER_TEMP/input.json" data/channel-translations.json assets/channels
+        run: node scripts/build-channels.mjs "$RUNNER_TEMP/sources" data/channel-translations.json assets/channels data/missing-translations.json
 
       - name: Commit changes
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add assets/channels
+          git add assets/channels data/missing-translations.json
           git diff --cached --quiet || git commit -m "Update channels (working only, 10 languages)"
+          git pull --rebase
           git push
