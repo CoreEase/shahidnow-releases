@@ -363,69 +363,90 @@ const loadEntries = async () => {
   return entries;
 };
 
-const buildGroups = (entries, excluded) => {
-  const seenStreams = new Set();
-  const byKey = new Map();
-  const groups = [];
-  const usedIds = new Set();
+const PLACEHOLDER_LOGOS = [/\/BugsfreeLogo\//i, /default[-_]?logo/i, /no[-_]?logo/i, /placeholder/i];
 
+const prepare = (entries, excluded) => {
+  const prepared = [];
   for (const ch of entries) {
     const rawName = ch.name ?? "";
     const name = cleanName(rawName);
     const streamUrl = (ch.url ?? "").trim();
     const imageUrl = (ch.logo ?? "").trim();
     const reject = (reason) => excluded.push({ name: name || rawName, language: ch.language, reason, stream_url: streamUrl });
-    if (!streamUrl || seenStreams.has(streamUrl)) continue;
-    seenStreams.add(streamUrl);
-    if (!name) {
-      reject("no_name");
+    if (!streamUrl) continue;
+    if (!name) reject("no_name");
+    else if (!isHttps(streamUrl)) reject("insecure_stream");
+    else if (!imageUrl || PLACEHOLDER_LOGOS.some((pattern) => pattern.test(imageUrl))) reject("logo_missing");
+    else if (!isHttps(imageUrl)) reject("insecure_logo");
+    else if (tagsOf(rawName).includes("geo-blocked")) reject("geo_blocked");
+    else if (isChristian(name, rawName)) reject("christian");
+    else prepared.push({ rawName, name, key: dedupeKey(name), streamUrl, imageUrl, language: ch.language });
+  }
+  return prepared;
+};
+
+const buildGroups = (entries, excluded) => {
+  const prepared = prepare(entries, excluded);
+
+  const namesByStream = new Map();
+  for (const item of prepared) {
+    if (!namesByStream.has(item.streamUrl)) namesByStream.set(item.streamUrl, new Set());
+    namesByStream.get(item.streamUrl).add(item.key);
+  }
+
+  const seenStreams = new Set();
+  const byKey = new Map();
+  const groups = [];
+  const usedIds = new Set();
+
+  for (const item of prepared) {
+    if (namesByStream.get(item.streamUrl).size > 1) {
+      excluded.push({ name: item.name, language: item.language, reason: "duplicate_stream", stream_url: item.streamUrl });
       continue;
     }
-    if (!isHttps(streamUrl)) {
-      reject("insecure_stream");
-      continue;
-    }
-    if (!imageUrl) {
-      reject("logo_missing");
-      continue;
-    }
-    if (!isHttps(imageUrl)) {
-      reject("insecure_logo");
-      continue;
-    }
-    if (tagsOf(rawName).includes("geo-blocked")) {
-      reject("geo_blocked");
-      continue;
-    }
-    const key = dedupeKey(name);
-    const candidates = byKey.get(key) ?? [];
-    let group = candidates.find((g) => g.language === ch.language || g.logos.has(imageUrl));
+    if (seenStreams.has(item.streamUrl)) continue;
+    seenStreams.add(item.streamUrl);
+    const candidates = byKey.get(item.key) ?? [];
+    let group = candidates.find((g) => g.language === item.language || g.logos.has(item.imageUrl));
     if (!group) {
-      let id = makeId(name, ch.language);
-      if (usedIds.has(id)) id = `${id}-${ch.language}`;
+      const base = makeId(item.name, item.language);
+      let id = usedIds.has(base) ? `${base}-${item.language}` : base;
       let n = 2;
-      while (usedIds.has(id)) id = `${makeId(name, ch.language)}-${ch.language}-${n++}`;
-      if (isChristian(name, rawName)) {
-        reject("christian");
-        continue;
-      }
+      while (usedIds.has(id)) id = `${base}-${item.language}-${n++}`;
       usedIds.add(id);
-      group = { id, name, language: ch.language, logos: new Set(), members: [] };
+      group = { id, name: item.name, language: item.language, logos: new Set(), members: [] };
       candidates.push(group);
-      byKey.set(key, candidates);
+      byKey.set(item.key, candidates);
       groups.push(group);
     }
-    group.logos.add(imageUrl);
+    group.logos.add(item.imageUrl);
     group.members.push({
-      image_url: imageUrl,
-      stream_url: streamUrl,
-      rank: resolutionOf(rawName) - (tagsOf(rawName).includes("not-24/7") ? 10000 : 0),
+      image_url: item.imageUrl,
+      stream_url: item.streamUrl,
+      rank: resolutionOf(item.rawName) - (tagsOf(item.rawName).includes("not-24/7") ? 10000 : 0),
       order: group.members.length,
     });
   }
 
-  for (const group of groups) group.members.sort((a, b) => b.rank - a.rank || a.order - b.order);
-  return groups;
+  const groupsByLogo = new Map();
+  for (const group of groups) {
+    for (const logo of group.logos) {
+      if (!groupsByLogo.has(logo)) groupsByLogo.set(logo, new Set());
+      groupsByLogo.get(logo).add(group.id);
+    }
+  }
+
+  const unique = [];
+  for (const group of groups) {
+    group.members = group.members.filter((member) => groupsByLogo.get(member.image_url).size === 1);
+    if (group.members.length === 0) {
+      excluded.push({ name: group.name, language: group.language, reason: "duplicate_logo" });
+      continue;
+    }
+    group.members.sort((a, b) => b.rank - a.rank || a.order - b.order);
+    unique.push(group);
+  }
+  return unique;
 };
 
 const main = async () => {
