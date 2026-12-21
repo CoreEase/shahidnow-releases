@@ -388,22 +388,12 @@ const prepare = (entries, excluded) => {
 const buildGroups = (entries, excluded) => {
   const prepared = prepare(entries, excluded);
 
-  const namesByStream = new Map();
-  for (const item of prepared) {
-    if (!namesByStream.has(item.streamUrl)) namesByStream.set(item.streamUrl, new Set());
-    namesByStream.get(item.streamUrl).add(item.key);
-  }
-
   const seenStreams = new Set();
   const byKey = new Map();
   const groups = [];
   const usedIds = new Set();
 
   for (const item of prepared) {
-    if (namesByStream.get(item.streamUrl).size > 1) {
-      excluded.push({ name: item.name, language: item.language, reason: "duplicate_stream", stream_url: item.streamUrl });
-      continue;
-    }
     if (seenStreams.has(item.streamUrl)) continue;
     seenStreams.add(item.streamUrl);
     const candidates = byKey.get(item.key) ?? [];
