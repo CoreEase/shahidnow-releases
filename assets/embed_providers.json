@@ -1,0 +1,213 @@
+[
+  {
+    "name": "VidFast",
+    "official_url": "https://vidfast.vc/",
+    "embed_movie": "https://vidfast.vc/movie/{id}",
+    "embed_tv": "https://vidfast.vc/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Accepts both IMDb (tt...) and TMDB numeric IDs. Confirmed on official site."
+  },
+  {
+    "name": "VidLink",
+    "official_url": "https://vidlink.pro/",
+    "embed_movie": "https://vidlink.pro/movie/{tmdbId}",
+    "embed_tv": "https://vidlink.pro/tv/{tmdbId}/{season}/{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "TMDB only according to official docs. Anime support via MyAnimeList ID."
+  },
+  {
+    "name": "VidRock",
+    "official_url": "https://vidrock.to/",
+    "embed_movie": "https://vidrock.to/movie/{id}",
+    "embed_tv": "https://vidrock.to/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official docs confirm both IMDb and TMDB IDs."
+  },
+  {
+    "name": "ApiPlayer",
+    "official_url": "https://apiplayer.ru/",
+    "embed_movie": "https://apiplayer.ru/embed/movie/{id}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official site shows both ID types."
+  },
+  {
+    "name": "Videasy",
+    "official_url": "https://www.videasy.net/docs",
+    "embed_movie": "https://player.videasy.net/movie/{id}",
+    "embed_tv": "https://player.videasy.net/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Docs state TMDB and IMDb IDs both work."
+  },
+  {
+    "name": "VidZee",
+    "official_url": "https://vidzee.wtf/",
+    "embed_movie": "https://player.vidzee.wtf/embed/movie/{tmdb_id}",
+    "embed_tv": "https://player.vidzee.wtf/embed/tv/{tmdb_id}/{season}/{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Official docs use TMDB ID only."
+  },
+  {
+    "name": "VidSrc (vidsrc.sh family)",
+    "official_url": "https://vidsrc.domains/",
+    "primary_domain": "https://vidsrc.sh/",
+    "embed_movie": "https://vidsrc.sh/embed/movie/{id}",
+    "embed_tv": "https://vidsrc.sh/embed/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official domains list at vidsrc.domains. Accepts both IMDb and TMDB. Multiple mirrors exist (vidsrc.pk, vidsrc.link, etc.)."
+  },
+  {
+    "name": "VidNest",
+    "official_url": "https://vidnest.fun",
+    "embed_movie": "https://vidnest.fun/movie/{tmdbId}",
+    "embed_tv": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Official site requires TMDB ID. Also supports Anilist for anime."
+  },
+  {
+    "name": "Nontongo",
+    "official_url": "https://www.nontongo.win",
+    "embed_movie": "https://www.nontongo.win/embed/movie/{id}",
+    "embed_tv": "https://www.nontongo.win/embed/tv/{id}/{season}/{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Listed in tmdb-embed-providers and used in community projects. TMDB focused."
+  },
+  {
+    "name": "VidAPI",
+    "official_url": "https://vidapi.ru/api",
+    "embed_movie": "https://vaplayer.ru/embed/movie/{id}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official API docs explicitly support both IMDb (tt) and TMDB numeric."
+  },
+  {
+    "name": "VidCore",
+    "official_url": "https://vidcore.org/",
+    "embed_movie": "https://vidcore.org/embed/movie/{id}",
+    "embed_tv": "https://vidcore.org/embed/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official site accepts both. Some pages emphasize TMDB."
+  },
+  {
+    "name": "VixSrc",
+    "official_url": "https://vixsrc.to/",
+    "embed_movie": "https://vixsrc.to/movie/{tmdb_id}",
+    "embed_tv": "https://vixsrc.to/tv/{tmdb_id}/{season}/{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Commonly referenced with TMDB ID in community lists."
+  },
+  {
+    "name": "CineSrc",
+    "official_url": "https://cinesrc.st/",
+    "embed_movie": "https://cinesrc.st/embed/movie/{tmdb_id}",
+    "embed_tv": "https://cinesrc.st/embed/tv/{tmdb_id}?s={season}&e={episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Referenced in community server lists with TMDB."
+  },
+  {
+    "name": "VidLux",
+    "official_url": "https://vidlux.online/",
+    "domains": ["vidlux.xyz", "vidlux.site", "vidlux.online", "vidlux.top"],
+    "embed_movie": "https://vidlux.xyz/embed/movie/{tmdbId}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Official site requires TMDB ID."
+  },
+  {
+    "name": "VidZen",
+    "official_url": "https://vidzen.fun/",
+    "embed_movie": "https://vidzen.fun/movie/{id}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official docs show both IMDb and TMDB examples."
+  },
+  {
+    "name": "YapGrid",
+    "official_url": "https://yapgrid.com/",
+    "embed_movie": "https://yapgrid.com/embed/movie/{id}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Official site specifies TMDB ID."
+  },
+  {
+    "name": "2Embed",
+    "official_url": "https://www.2embed.online/",
+    "embed_movie": "https://www.2embed.online/embed/movie/{id}",
+    "embed_tv": "https://www.2embed.online/embed/tv/{id}/{season}/{episode}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official docs confirm both IMDb and TMDB."
+  },
+  {
+    "name": "AutoEmbed",
+    "official_url": "https://autoembed.co",
+    "notes": "Listed in tmdb-embed-providers extras. TMDB focused.",
+    "supports_imdb": false,
+    "supports_tmdb": true
+  },
+  {
+    "name": "Frembed",
+    "official_url": "https://frembed.work/",
+    "notes": "French-focused provider. Appears in community lists.",
+    "supports_imdb": "unknown",
+    "supports_tmdb": true
+  },
+  {
+    "name": "VidRift",
+    "official_url": "https://vidrift.in/",
+    "embed_example": "https://embed.vidrift.in/embed/movie/{tmdb_id}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Official site uses TMDB."
+  },
+  {
+    "name": "MultiEmbed",
+    "official_url": "https://multiembed.mov/",
+    "notes": "Community referenced. Uses video_id + tmdb=1 parameter.",
+    "supports_imdb": false,
+    "supports_tmdb": true
+  },
+  {
+    "name": "MoviesAPI",
+    "official_url": "https://moviesapi.to/",
+    "embed_movie": "https://moviesapi.to/movie/{tmdb_id}",
+    "embed_tv": "https://moviesapi.to/tv/{tmdb_id}-{season}-{episode}",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Announced discontinuation around end of November 2026. TMDB only."
+  },
+  {
+    "name": "EmbedMaster",
+    "official_url": "https://embedmaster.com/",
+    "embed_movie": "https://embedmaster.link/movie/{id}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official docs require IMDb (tt) or TMDB."
+  },
+  {
+    "name": "RiveStream",
+    "official_url": "https://www.rivestream.app/embed/docs",
+    "supports_imdb": false,
+    "supports_tmdb": true,
+    "notes": "Docs require TMDB ID."
+  },
+  {
+    "name": "Embed-API",
+    "official_url": "https://embed-api.stream/",
+    "embed_movie": "https://watch.embed-api.stream/embed/movie/{id}",
+    "supports_imdb": true,
+    "supports_tmdb": true,
+    "notes": "Official site supports both ID types."
+  }
+]
