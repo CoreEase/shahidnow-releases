@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "rules": {
+    "minRating": 5,
+    "minVotes": 10,
+    "minTopRatedVotes": 300,
+    "minTopicVotes": 50,
+    "minMovieMinutes": 60,
+    "minOverviewLength": 20,
+    "newMovieDays": 90,
+    "airingDays": 7,
+    "searchLimit": 20,
+    "fallbackRegion": "US",
+    "minRegionTitles": 40,
+    "excludedMovieGenres": [99, 10770, 10402],
+    "excludedShowGenres": [99, 10762, 10763, 10764, 10766, 10767],
+    "excludedLanguages": ["ar", "tr"],
+    "excludedCountries": ["SA", "AE", "QA", "KW", "BH", "OM", "YE", "JO", "LB", "SY", "IQ", "EG", "LY", "TN", "DZ", "MA", "SD", "SO", "MR", "DJ", "KM", "PS", "TR"]
+  },
+  "home": {
+    "fixed": [
+      { "kind": "list", "type": "movie", "id": "new" },
+      { "kind": "list", "type": "tv", "id": "trending" }
+    ],
+    "slots": [
+      ["hiddenGems", "mustSee", "aroundTheWorld"],
+      ["shortSeries", "finishedSeries", "koreanSeries"],
+      ["mindBending", "mysteries", "bigHeists"],
+      ["detectives", "fantasyWorlds", "secretAgents"],
+      ["nineties", "classics", "twoThousands"],
+      ["animeHits", "sitcoms", "anotherEra"],
+      ["feelGood", "scaryNight", "trueEvents"],
+      ["quickWatch", "epics", "familyNight"]
+    ]
+  },
+  "picks": {
+    "hiddenGems": {
+      "type": "movie",
+      "filter": {
+        "primary_release_date.lte": "2024-12-31",
+        "vote_average.gte": 7.4,
+        "vote_count.gte": 200,
+        "vote_count.lte": 2000
+      }
+    },
+    "mustSee": { "type": "movie", "filter": { "vote_average.gte": 8.2, "vote_count.gte": 8000 } },
+    "aroundTheWorld": {
+      "type": "movie",
+      "filter": {
+        "with_original_language": "fr|es|ko|ja|it|de|da|pt|sv|fa|hi",
+        "vote_average.gte": 7.5,
+        "vote_count.gte": 800
+      }
+    },
+    "shortSeries": { "type": "tv", "filter": { "with_type": 2, "vote_average.gte": 7.7, "vote_count.gte": 300 } },
+    "finishedSeries": {
+      "type": "tv",
+      "filter": {
+        "with_status": 3,
+        "without_genres": "16,35",
+        "vote_average.gte": 8.2,
+        "vote_count.gte": 1500
+      }
+    },
+    "koreanSeries": {
+      "type": "tv",
+      "filter": { "with_original_language": "ko", "vote_average.gte": 7.8, "vote_count.gte": 150 }
+    },
+    "mindBending": {
+      "type": "movie",
+      "filter": {
+        "with_keywords": "275311|10854|362567|326438|12565",
+        "vote_average.gte": 7.3,
+        "vote_count.gte": 1500
+      }
+    },
+    "mysteries": {
+      "type": "movie",
+      "filter": { "with_genres": 9648, "without_genres": 27, "vote_average.gte": 7.2, "vote_count.gte": 1500 }
+    },
+    "bigHeists": {
+      "type": "movie",
+      "filter": { "with_keywords": "10051|10453", "vote_average.gte": 6.8, "vote_count.gte": 1000 }
+    },
+    "detectives": {
+      "type": "tv",
+      "filter": {
+        "with_genres": 80,
+        "with_keywords": "703|12570|10714",
+        "without_genres": "16,35",
+        "vote_average.gte": 7.6,
+        "vote_count.gte": 200
+      }
+    },
+    "fantasyWorlds": {
+      "type": "tv",
+      "filter": { "with_genres": 10765, "without_genres": 16, "vote_average.gte": 8, "vote_count.gte": 500 }
+    },
+    "secretAgents": {
+      "type": "tv",
+      "filter": {
+        "with_keywords": "470|10410",
+        "without_genres": 16,
+        "vote_average.gte": 7.5,
+        "vote_count.gte": 200
+      }
+    },
+    "nineties": {
+      "type": "movie",
+      "filter": {
+        "primary_release_date.gte": "1990-01-01",
+        "primary_release_date.lte": "1999-12-31",
+        "vote_average.gte": 7.5,
+        "vote_count.gte": 3000
+      }
+    },
+    "classics": {
+      "type": "movie",
+      "filter": { "primary_release_date.lte": "1985-12-31", "vote_average.gte": 7.9, "vote_count.gte": 1500 }
+    },
+    "twoThousands": {
+      "type": "movie",
+      "filter": {
+        "primary_release_date.gte": "2000-01-01",
+        "primary_release_date.lte": "2009-12-31",
+        "vote_average.gte": 7.6,
+        "vote_count.gte": 5000
+      }
+    },
+    "animeHits": {
+      "type": "tv",
+      "filter": { "with_keywords": 210024, "vote_average.gte": 8.2, "vote_count.gte": 500 }
+    },
+    "sitcoms": {
+      "type": "tv",
+      "filter": {
+        "with_genres": 35,
+        "without_genres": "16,80,10759,10765",
+        "vote_average.gte": 8,
+        "vote_count.gte": 400
+      }
+    },
+    "anotherEra": {
+      "type": "tv",
+      "filter": {
+        "with_keywords": "15060|161257|9920|5049|4152|207928",
+        "without_genres": 16,
+        "vote_average.gte": 7.5,
+        "vote_count.gte": 200
+      }
+    },
+    "feelGood": {
+      "type": "movie",
+      "filter": {
+        "with_genres": 35,
+        "with_keywords": "383896|9799|275276",
+        "vote_average.gte": 6.8,
+        "vote_count.gte": 800
+      }
+    },
+    "scaryNight": {
+      "type": "movie",
+      "filter": { "with_genres": 27, "without_genres": 16, "vote_average.gte": 7, "vote_count.gte": 1500 }
+    },
+    "trueEvents": {
+      "type": "movie",
+      "filter": { "with_keywords": 9672, "vote_average.gte": 7.5, "vote_count.gte": 2000 }
+    },
+    "quickWatch": {
+      "type": "movie",
+      "filter": { "with_runtime.lte": 90, "vote_average.gte": 7, "vote_count.gte": 1500 }
+    },
+    "epics": {
+      "type": "movie",
+      "filter": { "with_runtime.gte": 160, "vote_average.gte": 7.7, "vote_count.gte": 1000 }
+    },
+    "familyNight": {
+      "type": "movie",
+      "filter": { "with_genres": 10751, "vote_average.gte": 7.5, "vote_count.gte": 3000 }
+    }
+  },
+  "browse": {
+    "lists": ["new", "trending", "top_rated", "popular"],
+    "genres": [
+      { "movie": 28, "tv": 10759 },
+      { "movie": 12 },
+      { "movie": 16, "tv": 16 },
+      { "movie": 35, "tv": 35 },
+      { "movie": 80, "tv": 80 },
+      { "movie": 18, "tv": 18 },
+      { "movie": 10751, "tv": 10751 },
+      { "movie": 14 },
+      { "movie": 36 },
+      { "movie": 27 },
+      { "movie": 9648, "tv": 9648 },
+      { "movie": 10749 },
+      { "movie": 878, "tv": 10765 },
+      { "movie": 53 },
+      { "movie": 10752, "tv": 10768 },
+      { "movie": 37, "tv": 37 }
+    ],
+    "topics": {
+      "timeTravel": [4379],
+      "trueStory": [9672],
+      "basedOnBook": [818],
+      "superhero": [9715, 9717],
+      "anime": [210024],
+      "zombies": [12377],
+      "vampires": [3133],
+      "aliens": [9951],
+      "space": [9882],
+      "artificialIntelligence": [310],
+      "dystopia": [4565, 4458],
+      "heist": [10051],
+      "organizedCrime": [10291, 10391, 10175],
+      "hitman": [2708],
+      "spy": [470],
+      "serialKiller": [10714],
+      "detective": [703],
+      "courtroom": [33519, 214780],
+      "prison": [378, 9777],
+      "hackers": [2157],
+      "cyberpunk": [12190],
+      "monsters": [11100, 161791],
+      "disaster": [10617, 5096],
+      "pirates": [12988],
+      "survival": [10349],
+      "revenge": [9748],
+      "martialArts": [779],
+      "videoGames": [41645],
+      "comingOfAge": [10683],
+      "sports": [6075]
+    }
+  },
+  "services": [
+    { "id": "netflix", "name": "Netflix", "enabled": true, "movie": "8|1796", "tv": "8|1796" },
+    { "id": "prime", "name": "Prime Video", "enabled": true, "movie": "9|119", "tv": "9|119" },
+    { "id": "disneyplus", "name": "Disney+", "enabled": true, "movie": "337", "tv": "337" },
+    { "id": "max", "name": "HBO Max", "enabled": true, "movie": "1899", "tv": "1899" },
+    { "id": "apple", "name": "Apple TV", "enabled": true, "movie": "350", "tv": "350" },
+    { "id": "hulu", "name": "Hulu", "enabled": true, "movie": "15", "tv": "15" },
+    {
+      "id": "paramountplus",
+      "name": "Paramount+",
+      "enabled": true,
+      "movie": "2303|2616|531",
+      "tv": "2303|2616|531"
+    },
+    { "id": "peacock", "name": "Peacock", "enabled": true, "movie": "386|387", "tv": "386|387" },
+    { "id": "tubi", "name": "Tubi", "enabled": true, "movie": "73", "tv": "73" },
+    { "id": "pluto", "name": "Pluto TV", "enabled": true, "movie": "300", "tv": "300" }
+  ],
+  "studios": [
+    { "id": "marvel", "name": "Marvel Studios", "enabled": true, "movie": "420", "tv": "420" },
+    { "id": "disney", "name": "Walt Disney Pictures", "enabled": true, "movie": "2" },
+    { "id": "pixar", "name": "Pixar", "enabled": true, "movie": "3" },
+    { "id": "wdas", "name": "Walt Disney Animation Studios", "enabled": true, "movie": "6125" },
+    { "id": "century", "name": "20th Century Studios", "enabled": true, "movie": "127928|25" },
+    { "id": "wb", "name": "Warner Bros. Pictures", "enabled": true, "movie": "174" },
+    { "id": "universal", "name": "Universal Pictures", "enabled": true, "movie": "33" },
+    { "id": "paramount", "name": "Paramount Pictures", "enabled": true, "movie": "4" },
+    { "id": "lionsgate", "name": "Lionsgate", "enabled": true, "movie": "1632|35" },
+    {
+      "id": "skydance",
+      "name": "Skydance",
+      "enabled": true,
+      "movie": "82819|115416",
+      "tv": "87731"
+    }
+  ]
+}

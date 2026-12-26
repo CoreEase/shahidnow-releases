@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "minBuild": 1,
+  "notice": { "enabled": false, "id": "", "url": "", "text": { "ar": "", "en": "" } },
+  "features": {
+    "autoTranslate": true,
+    "brands": true,
+    "channels": true,
+    "notifications": true,
+    "reminders": true,
+    "shareImage": true,
+    "torrents": true,
+    "updatePrompt": true
+  },
+  "api": {
+    "tmdb": "https://api.themoviedb.org/3",
+    "tmdbImages": "https://image.tmdb.org/t/p",
+    "translate": "https://translate.googleapis.com/translate_a/single",
+    "translateFallback": "https://api.mymemory.translated.net/get",
+    "youtubeEmbed": "https://www.youtube.com/embed"
+  },
+  "links": {
+    "website": "https://www.shahidnow.site",
+    "titlePath": "/titles",
+    "telegram": "https://t.me/shahid_now_app",
+    "support": "https://t.me/shahid_now_app?direct",
+    "privacy": "https://www.shahidnow.site/legal/privacy",
+    "terms": "https://www.shahidnow.site/legal/terms",
+    "dmca": "https://www.shahidnow.site/legal/dmca",
+    "credits": "https://www.shahidnow.site/legal/credits",
+    "tmdb": "https://www.themoviedb.org"
+  }
+}
