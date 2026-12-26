@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26",
+  "healthPath": "/health",
+  "timeoutMs": 12000,
+  "servers": [
+    {
+      "id": "main",
+      "url": "https://tor-worker.mr-elsoghiar.workers.dev",
+      "enabled": true,
+      "priority": 1
+    }
+  ]
+}
