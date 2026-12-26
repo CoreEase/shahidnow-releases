@@ -1,0 +1,49 @@
+name: Update Sitemaps
+
+on:
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-sitemaps
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Pages is enabled
+        uses: actions/configure-pages@v5
+
+      - name: Build sitemaps
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node scripts/build-sitemaps.mjs public assets/restricted-titles.json
+
+      - name: Upload sitemaps
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Publish sitemaps
+        id: deployment
+        uses: actions/deploy-pages@v4
